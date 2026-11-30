@@ -13,7 +13,7 @@ from typing import Any
 
 from ..model.base import normalize_text
 from ..model.graph import ApplicationGraph
-from .planner import Plan, PlanStep, Planner
+from .planner import Plan, Planner, PlanStep
 from .task_parser import TaskSpec
 
 

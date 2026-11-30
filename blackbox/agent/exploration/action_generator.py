@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Any
 
-from ..model.action import Action, ActionType, EffectKind, RiskLevel, TargetSpec
+from ..model.action import Action, ActionType, EffectKind, TargetSpec
 from ..model.base import normalize_text
 from ..model.element import Element, ElementRole
 from ..model.workflow import ParameterKind

@@ -152,7 +152,7 @@ class Element(BaseModel):
             ]
         )
 
-    def finalize(self) -> "Element":
+    def finalize(self) -> Element:
         if not self.element_id:
             self.element_id = stable_id("e", self.identity_key(), self.tag)
         return self

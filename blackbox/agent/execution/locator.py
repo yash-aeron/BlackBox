@@ -11,8 +11,8 @@ from __future__ import annotations
 from typing import Any
 
 from blackbox.browser.context import PageContext
+
 from ..model.action import Action
-from ..model.base import normalize_text
 from ..model.element import Element, LocatorStrategy
 from ..observation.network_guard import NetworkGuard
 

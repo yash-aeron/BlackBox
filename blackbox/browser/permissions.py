@@ -8,7 +8,7 @@ directory that the agent treats as an observed artifact.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 # Capabilities an ordinary page might request that BlackBox never needs.

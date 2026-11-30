@@ -15,9 +15,8 @@ from typing import Any
 from ..model.action import Action, EffectKind, ObservedEffect
 from ..model.base import normalize_text
 from ..model.constraint import Constraint, ConstraintKind, ConstraintScope
-from ..model.element import Element, ElementRole
+from ..model.element import Element
 from ..observation.observation import Observation
-from .causal import Attribution
 
 REQUIRED = re.compile(r"([A-Za-z][A-Za-z ]{1,40}?)\s+(?:is|are)\s+required", re.IGNORECASE)
 MIN_LENGTH = re.compile(r"([A-Za-z][A-Za-z0-9 _-]{1,40}?)\s+must\s+(?:be\s+at\s+least|have\s+at\s+least|contain\s+at\s+least)\s+(\d+)\s+characters?", re.IGNORECASE)
@@ -55,9 +54,7 @@ class PreconditionLearner:
             label = normalize_text(element.label())
             if not label:
                 continue
-            if wanted in label or label in wanted:
-                matches.append(element)
-            elif wanted_words and wanted_words & set(label.split()):
+            if wanted in label or label in wanted or wanted_words and wanted_words & set(label.split()):
                 matches.append(element)
         return matches
 

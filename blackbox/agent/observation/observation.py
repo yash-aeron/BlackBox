@@ -107,7 +107,7 @@ class Observation(BaseModel):
     captured_ms: float = 0.0
     deterministic: bool = True
 
-    def finalize(self) -> "Observation":
+    def finalize(self) -> Observation:
         if not self.observation_id:
             self.observation_id = stable_id(
                 "o", self.url, self.title, self.screenshot_hash, len(self.interactive_elements), self.timestamp

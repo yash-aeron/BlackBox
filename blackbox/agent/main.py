@@ -16,6 +16,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from blackbox.browser.manager import BrowserManager
+from blackbox.browser.permissions import default_policy
+from blackbox.browser.sandbox import Sandbox
+
 from .config import Settings, demo_registration
 from .execution.assertions import AssertionEngine
 from .execution.executor import ExecutionConfig, Executor
@@ -38,6 +42,8 @@ from .learning.confidence import ConfidenceModel
 from .learning.effects import EffectExtractor
 from .learning.hypothesis import HypothesisEngine
 from .learning.preconditions import PreconditionLearner
+from .learning.workflow_miner import WorkflowMiner
+from .llm.provider import LLMProvider, build_provider
 from .model.evidence import Evidence, EvidenceKind
 from .model.graph import ApplicationGraph
 from .model.website import HypothesisRecord
@@ -45,6 +51,7 @@ from .observation.browser import PageObserver
 from .observation.network_guard import NetworkGuard
 from .perception.element_detector import ElementDetector
 from .perception.page_classifier import assign_page, identity_for
+from .perception.semantic_labeler import SemanticLabeler
 from .perception.state_fingerprint import (
     FingerprintWeights,
     SimilarityThresholds,
@@ -52,19 +59,13 @@ from .perception.state_fingerprint import (
     diff_states,
     match_state,
 )
-from .perception.semantic_labeler import SemanticLabeler
-from .planning.planner import Plan, Planner
+from .planning.planner import Planner
 from .planning.replanner import ReplanKind, Replanner
 from .planning.task_parser import TaskParser, TaskSpec
-from .planning.verifier import StepVerification, TaskVerification, Verifier
-from .learning.workflow_miner import WorkflowMiner
-from .llm.provider import LLMProvider, build_provider
+from .planning.verifier import StepVerification, Verifier
 from .storage.database import Database
 from .storage.repository import Repository
 from .storage.targets import TargetRegistration
-from blackbox.browser.manager import BrowserManager
-from blackbox.browser.permissions import default_policy
-from blackbox.browser.sandbox import Sandbox
 
 log = logging.getLogger(__name__)
 

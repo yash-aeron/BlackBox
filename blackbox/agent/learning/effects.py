@@ -8,7 +8,7 @@ against after every step.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from ..model.action import Action, EffectKind, ObservedEffect

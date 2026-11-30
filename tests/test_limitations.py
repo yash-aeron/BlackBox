@@ -5,23 +5,18 @@
 
 from __future__ import annotations
 
-import pytest
-
 from blackbox.agent.exploration.action_generator import ActionGenerator, ValueSynthesizer
 from blackbox.agent.exploration.action_ranker import ActionRanker
 from blackbox.agent.exploration.novelty import NoveltyTracker
-from blackbox.agent.learning.hypothesis import Hypothesis, HypothesisEngine, HypothesisKind, HypothesisStatus
+from blackbox.agent.learning.hypothesis import HypothesisEngine
 from blackbox.agent.learning.preconditions import PreconditionLearner
-from blackbox.agent.model.action import Action, ActionType, EffectKind
-from blackbox.agent.model.constraint import Constraint, ConstraintKind
-from blackbox.agent.model.element import Element, ElementRole, ValueState
+from blackbox.agent.model.action import ActionType
+from blackbox.agent.model.element import ElementRole
 from blackbox.agent.model.graph import ApplicationGraph
 from blackbox.agent.model.state import WebsiteState
 from blackbox.agent.model.transition import Transition, TransitionStatus
-from blackbox.agent.observation.observation import Observation
 
 from .conftest import action, element, observation
-
 
 # ---------------------------------------------------------------------------
 # Limitation 1: Active Learning & Exploration Coverage
@@ -181,8 +176,6 @@ def test_adaptive_state_matching_absorbs_rapid_live_content():
     """Live tickers, counters, and metrics are absorbed under structural invariance
     so logical application states are not artificially fragmented."""
     from blackbox.agent.perception.state_fingerprint import (
-        FingerprintWeights,
-        SimilarityThresholds,
         compare_fingerprints,
         fingerprint_observation,
     )

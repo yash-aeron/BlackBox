@@ -13,7 +13,7 @@ async def main() -> int:
     from blackbox.agent.config import Settings, demo_registration
     from blackbox.agent.main import BlackBoxAgent
     from blackbox.agent.model.action import Action, ActionType, TargetSpec
-    from blackbox.agent.perception.state_fingerprint import build_state, diff_states
+    from blackbox.agent.perception.state_fingerprint import diff_states
 
     settings = Settings()
     registration = demo_registration("demo_crm", mode="AUTONOMOUS")

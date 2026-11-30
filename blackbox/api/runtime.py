@@ -25,9 +25,9 @@ import logging
 import time
 import uuid
 from collections import Counter, deque
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Awaitable, Callable
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
+from typing import Any
 
 from blackbox.agent.config import Settings
 from blackbox.agent.exploration.safety import ApprovalRequest
@@ -132,7 +132,7 @@ class AgentSlot:
 class AgentRuntime:
     """Process-wide owner of agents, live events and background jobs."""
 
-    _instance: "AgentRuntime | None" = None
+    _instance: AgentRuntime | None = None
 
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or Settings()
@@ -142,7 +142,7 @@ class AgentRuntime:
 
     # -- singleton ---------------------------------------------------------
     @classmethod
-    def instance(cls) -> "AgentRuntime":
+    def instance(cls) -> AgentRuntime:
         if cls._instance is None:
             cls._instance = cls()
         return cls._instance

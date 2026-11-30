@@ -13,16 +13,17 @@ instead of re-exploring the whole website.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 from ..model.action import Action, ActionType, RiskLevel
 from ..model.base import normalize_text, stable_id
 from ..model.graph import ApplicationGraph, CostModel
 from ..model.state import WebsiteState
-from ..model.transition import Transition, TransitionStatus
+from ..model.transition import TransitionStatus
 from ..model.workflow import Workflow
-from ..perception.semantic_labeler import SemanticIntent, SemanticLabeler
+from ..perception.semantic_labeler import SemanticLabeler
 from .task_parser import TaskParser, TaskSpec
 
 
@@ -362,9 +363,7 @@ class Planner:
                     label = normalize_text(
                         f"{transition.action.target.label() if transition.action.target else ''} {effect.message or ''}"
                     )
-                    if noun and noun in label:
-                        success_states.add(transition.target_state)
-                    elif not noun:
+                    if noun and noun in label or not noun:
                         success_states.add(transition.target_state)
         for transition in graph.transitions.values():
             for effect in transition.observed_effects:

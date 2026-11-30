@@ -11,9 +11,10 @@ from __future__ import annotations
 
 import asyncio
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable
+from typing import Any
 
 from ..model.action import Action, ActionType, RiskLevel
 from ..model.base import normalize_text
@@ -287,7 +288,7 @@ class ApprovalBroker:
         try:
             await asyncio.wait_for(event.wait(), timeout=self.timeout_seconds)
             decision = self.decisions.get(request.request_id, "REJECT")
-        except asyncio.TimeoutError:
+        except TimeoutError:
             decision = "REJECT" if self.auto_reject else "APPROVE"
         self.pending.pop(request.request_id, None)
         self._events.pop(request.request_id, None)

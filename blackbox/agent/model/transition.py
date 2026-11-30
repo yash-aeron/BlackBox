@@ -43,7 +43,7 @@ class Transition(BaseModel):
     created_at: str = Field(default_factory=now_iso)
     updated_at: str = Field(default_factory=now_iso)
 
-    def finalize(self) -> "Transition":
+    def finalize(self) -> Transition:
         if not self.transition_id:
             self.transition_id = stable_id(
                 "t", self.source_state, self.action.action_id, self.target_state

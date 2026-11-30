@@ -7,7 +7,6 @@ human decision recorded up front rather than by good intentions at runtime.
 
 from __future__ import annotations
 
-from enum import Enum
 from typing import Any
 from urllib.parse import urlparse
 

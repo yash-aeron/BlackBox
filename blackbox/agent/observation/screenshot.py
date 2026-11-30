@@ -38,9 +38,10 @@ def hamming(a: str, b: str) -> int:
     return bin(int(a, 16) ^ int(b, 16)).count("1")
 
 
-def _dhash(image: "Image.Image", size: int = 8) -> str:
+def _dhash(image: Image.Image, size: int = 8) -> str:
     small = image.convert("L").resize((size + 1, size), Image.LANCZOS)
-    pixels = list(small.getdata())
+    get_data = getattr(small, "get_flattened_data", small.getdata)
+    pixels = list(get_data())
     bits = 0
     index = 0
     for row in range(size):

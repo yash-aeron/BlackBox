@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from blackbox.browser.context import PageContext
+
 from ..model.base import Timer
 from .accessibility import extract_accessibility
 from .dom import extract_dom

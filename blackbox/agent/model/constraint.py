@@ -53,7 +53,7 @@ class Constraint(BaseModel):
     created_at: str = Field(default_factory=now_iso)
     updated_at: str = Field(default_factory=now_iso)
 
-    def finalize(self) -> "Constraint":
+    def finalize(self) -> Constraint:
         if not self.constraint_id:
             self.constraint_id = stable_id("c", self.kind.value, self.subject, self.expression)
         return self

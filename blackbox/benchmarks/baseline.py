@@ -21,10 +21,16 @@ from typing import Any
 
 import aiohttp
 
+from blackbox.browser.manager import BrowserManager
+from blackbox.browser.permissions import default_policy
+from blackbox.browser.sandbox import Sandbox
+
 from ..agent.config import Settings
-from ..agent.execution.assertions import Predicate, AssertionEngine
+from ..agent.execution.assertions import AssertionEngine, Predicate
 from ..agent.execution.executor import ExecutionConfig, Executor
 from ..agent.execution.locator import LocatorResolver
+from ..agent.exploration.action_generator import ActionGenerator
+from ..agent.exploration.safety import RiskLevel, SafetyClassifier, SafetyPolicy
 from ..agent.model.action import Action, ActionType
 from ..agent.model.base import normalize_text
 from ..agent.observation.browser import PageObserver
@@ -32,12 +38,6 @@ from ..agent.observation.network_guard import NetworkGuard
 from ..agent.perception.element_detector import ElementDetector
 from ..agent.perception.semantic_labeler import SemanticIntent, SemanticLabeler
 from ..agent.planning.task_parser import TaskParser, TaskSpec
-from ..agent.exploration.action_generator import ActionGenerator
-from ..agent.exploration.safety import RiskLevel, SafetyClassifier, SafetyPolicy
-
-from blackbox.browser.manager import BrowserManager
-from blackbox.browser.permissions import default_policy
-from blackbox.browser.sandbox import Sandbox
 
 # A long benchmark run will eventually lose a browser; the baseline recovers the
 # same way the agent does, so a crash does not silently become a task failure.

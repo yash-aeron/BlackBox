@@ -75,7 +75,7 @@ class Workflow(BaseModel):
     created_at: str = Field(default_factory=now_iso)
     updated_at: str = Field(default_factory=now_iso)
 
-    def finalize(self) -> "Workflow":
+    def finalize(self) -> Workflow:
         if not self.workflow_id:
             self.workflow_id = stable_id(
                 "w", self.goal, [s.action.signature() for s in self.steps]
@@ -120,7 +120,7 @@ class WorkflowTemplate(BaseModel):
     confidence: float = 0.5
     created_at: str = Field(default_factory=now_iso)
 
-    def finalize(self) -> "WorkflowTemplate":
+    def finalize(self) -> WorkflowTemplate:
         if not self.template_id:
             self.template_id = stable_id("tmpl", self.intent, self.pattern, self.step_count)
         return self

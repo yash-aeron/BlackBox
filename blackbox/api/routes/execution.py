@@ -13,7 +13,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException
 
-from ..runtime import UnknownTarget, runtime
+from ..runtime import runtime
 from ..schemas import ExploreRequest, JobStatus, TaskRequest
 
 log = logging.getLogger(__name__)

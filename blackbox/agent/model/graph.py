@@ -8,8 +8,9 @@ are all queries over this structure - there is no other source of truth.
 from __future__ import annotations
 
 import heapq
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Any, Callable, Iterable
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -286,11 +287,7 @@ class ApplicationGraph(BaseModel):
     def find_related_evidence(self, *, transition_id: str | None = None, hypothesis_id: str | None = None, constraint_id: str | None = None) -> list[Evidence]:
         results = []
         for evidence in self.evidence.values():
-            if transition_id and evidence.transition_id == transition_id:
-                results.append(evidence)
-            elif constraint_id and constraint_id in evidence.notes:
-                results.append(evidence)
-            elif hypothesis_id and hypothesis_id in evidence.notes:
+            if transition_id and evidence.transition_id == transition_id or constraint_id and constraint_id in evidence.notes or hypothesis_id and hypothesis_id in evidence.notes:
                 results.append(evidence)
         return results
 

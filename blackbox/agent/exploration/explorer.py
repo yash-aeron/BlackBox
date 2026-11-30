@@ -15,22 +15,24 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from typing import Any, Awaitable, Callable
+from typing import Any
 
 from blackbox.browser.manager import BrowserManager
 from blackbox.browser.sandbox import OriginViolation
+
 from ..execution.assertions import AssertionEngine, verify_effects
 from ..execution.executor import ExecutionConfig, Executor
 from ..execution.locator import LocatorResolver
-from ..execution.recovery import FailureKind, RecoveryManager, RecoveryStrategy
+from ..execution.recovery import RecoveryManager, RecoveryStrategy
 from ..learning.causal import CausalEngine
 from ..learning.confidence import ConfidenceModel
 from ..learning.effects import EffectExtractor, describe_effects
 from ..learning.hypothesis import HypothesisEngine, HypothesisStatus
 from ..learning.preconditions import PreconditionLearner
-from ..model.action import Action, ActionResult, ActionType, EffectKind, RiskLevel
-from ..model.base import Timer, stable_id
+from ..model.action import Action, ActionResult, EffectKind, RiskLevel
+from ..model.base import Timer
 from ..model.evidence import Evidence, EvidenceKind
 from ..model.graph import ApplicationGraph
 from ..model.state import SessionContext, WebsiteState
@@ -45,7 +47,6 @@ from ..perception.state_fingerprint import (
     FingerprintWeights,
     SimilarityThresholds,
     build_state,
-    compare_fingerprints,
     diff_states,
     match_state,
 )

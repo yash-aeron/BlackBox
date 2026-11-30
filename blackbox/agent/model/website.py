@@ -30,7 +30,7 @@ class WebsiteIdentity(BaseModel):
     observed_version_hints: list[str] = Field(default_factory=list)
     identity_hash: str = ""
 
-    def finalize(self) -> "WebsiteIdentity":
+    def finalize(self) -> WebsiteIdentity:
         self.identity_hash = content_hash(
             self.base_url, self.root_title, sorted(self.observed_version_hints)
         )[:16]
@@ -88,7 +88,7 @@ class BehavioralModel(BaseModel):
         return self.model_dump(mode="json")
 
     @classmethod
-    def from_json(cls, payload: dict[str, Any]) -> "BehavioralModel":
+    def from_json(cls, payload: dict[str, Any]) -> BehavioralModel:
         return cls.model_validate(payload)
 
     def summary(self) -> dict[str, Any]:

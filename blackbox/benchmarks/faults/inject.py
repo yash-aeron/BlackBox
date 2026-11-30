@@ -26,11 +26,9 @@ import logging
 import sys
 import time
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Any
 
 from ...agent.config import Settings, demo_registration
-from ...agent.execution.assertions import Predicate, predicates_from_spec
 from ...agent.main import BlackBoxAgent
 from ..runner import TaskLibrary
 from .proxy import FaultSpec, start_proxy

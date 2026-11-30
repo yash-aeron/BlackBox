@@ -176,7 +176,7 @@ class EventOut(_Model):
     payload: dict[str, Any] = Field(default_factory=dict)
 
     @classmethod
-    def from_event(cls, event: dict[str, Any]) -> "EventOut":
+    def from_event(cls, event: dict[str, Any]) -> EventOut:
         kind = str(event.get("type") or event.get("kind") or "event")
         payload = {key: value for key, value in event.items() if key not in ("type", "ts", "target_id")}
         return cls(
@@ -189,7 +189,7 @@ class EventOut(_Model):
         )
 
     @classmethod
-    def from_stored(cls, row: dict[str, Any]) -> "EventOut":
+    def from_stored(cls, row: dict[str, Any]) -> EventOut:
         """A row from ``Repository.read_events`` (payload is already decoded)."""
         payload = row.get("payload") or {}
         merged = {"target_id": row.get("target_id"), **(payload if isinstance(payload, dict) else {})}

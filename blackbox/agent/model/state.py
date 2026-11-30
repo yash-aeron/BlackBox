@@ -125,7 +125,7 @@ class WebsiteState(BaseModel):
     last_seen: str = Field(default_factory=now_iso)
     visit_count: int = 0
 
-    def finalize(self) -> "WebsiteState":
+    def finalize(self) -> WebsiteState:
         if not self.state_id:
             self.state_id = stable_id("s", self.fingerprint.canonical())
         return self

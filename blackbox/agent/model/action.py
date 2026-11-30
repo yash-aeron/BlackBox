@@ -91,7 +91,7 @@ class Action(BaseModel):
     origin: str = "generator"
     rationale: str = ""
 
-    def finalize(self) -> "Action":
+    def finalize(self) -> Action:
         if not self.action_id:
             self.action_id = stable_id(
                 "a",

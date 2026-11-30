@@ -46,7 +46,7 @@ class Evidence(BaseModel):
     notes: list[str] = Field(default_factory=list)
     created_at: str = Field(default_factory=now_iso)
 
-    def finalize(self) -> "Evidence":
+    def finalize(self) -> Evidence:
         if not self.evidence_id:
             self.evidence_id = stable_id(
                 "ev",

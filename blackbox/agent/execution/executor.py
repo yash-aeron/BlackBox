@@ -10,15 +10,16 @@ from __future__ import annotations
 
 import asyncio
 import time
-from dataclasses import dataclass, field
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Awaitable, Callable
 
 from blackbox.browser.context import BrowserCrashed, PageContext
 from blackbox.browser.sandbox import OriginViolation
+
 from ..model.action import Action, ActionResult, ActionType
 from ..model.base import Timer
-from ..model.element import Element, ElementRole
+from ..model.element import Element
 from .locator import LocatorResolution, LocatorResolver
 
 

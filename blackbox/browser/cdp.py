@@ -20,9 +20,10 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Awaitable, Callable
+from typing import Any
 
 import aiohttp
 
@@ -230,7 +231,7 @@ class CDPConnection:
         await self._ws.send_str(json.dumps(message))
         try:
             return await asyncio.wait_for(future, timeout or self.timeout)
-        except asyncio.TimeoutError as exc:
+        except TimeoutError as exc:
             self._pending.pop(message_id, None)
             raise CDPError(method, {"message": f"timed out after {timeout or self.timeout}s"}) from exc
 

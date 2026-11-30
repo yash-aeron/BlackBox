@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from ..model.base import utcnow
 
@@ -78,5 +78,5 @@ def age_days(timestamp: str | None) -> float:
     except ValueError:
         return 0.0
     if then.tzinfo is None:
-        then = then.replace(tzinfo=timezone.utc)
+        then = then.replace(tzinfo=UTC)
     return max(0.0, (utcnow() - then).total_seconds() / 86400.0)

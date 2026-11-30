@@ -22,8 +22,8 @@ from ..model.state import StateStatus, WebsiteState
 from ..model.transition import Transition, TransitionStatus
 from ..model.website import BehavioralModel, HypothesisRecord, ModelVersion, WebsiteIdentity
 from ..model.workflow import Workflow
-from ..perception.state_fingerprint import StateSimilarity
 from ..observation.observation import Observation
+from ..perception.state_fingerprint import StateSimilarity
 from .database import Database, dumps, loads
 from .targets import TargetRegistration
 

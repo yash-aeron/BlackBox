@@ -9,10 +9,9 @@ from pathlib import Path
 import pytest
 
 from blackbox.agent.execution.assertions import (
+    AssertionEngine,
     Predicate,
     PredicateKind,
-    AssertionEngine,
-    verify_effects,
 )
 from blackbox.agent.execution.recovery import FailureKind, RecoveryManager, RecoveryStrategy
 from blackbox.agent.exploration.action_generator import ActionGenerator, ValueSynthesizer
@@ -34,13 +33,14 @@ from blackbox.agent.learning.preconditions import PreconditionLearner
 from blackbox.agent.learning.workflow_miner import WorkflowMiner
 from blackbox.agent.llm.provider import NullProvider, build_provider
 from blackbox.agent.llm.schemas import ActionProposal, schema_for
-from blackbox.agent.model.action import Action, ActionType, EffectKind, ObservedEffect, RiskLevel as ModelRisk
-from blackbox.agent.model.base import normalize_text, scrub_volatile, shingles, stable_id
+from blackbox.agent.model.action import ActionType, EffectKind, ObservedEffect
+from blackbox.agent.model.action import RiskLevel as ModelRisk
+from blackbox.agent.model.base import scrub_volatile
 from blackbox.agent.model.constraint import Constraint, ConstraintKind, ConstraintScope
-from blackbox.agent.model.element import Element, ElementRole, FormField, FormSummary, LocatorStrategy
+from blackbox.agent.model.element import ElementRole, FormField, FormSummary, LocatorStrategy
 from blackbox.agent.model.evidence import Evidence, EvidenceKind
 from blackbox.agent.model.graph import ApplicationGraph, CostModel
-from blackbox.agent.model.state import StateFingerprint, WebsiteState
+from blackbox.agent.model.state import WebsiteState
 from blackbox.agent.model.transition import Transition, TransitionStatus
 from blackbox.agent.model.website import BehavioralModel, WebsiteIdentity
 from blackbox.agent.model.workflow import Workflow, WorkflowParameter, WorkflowStep
@@ -68,7 +68,6 @@ from blackbox.agent.storage.targets import TargetRegistration
 from blackbox.browser.sandbox import OriginViolation, Sandbox, origin_of
 
 from .conftest import action, element, observation
-
 
 # --------------------------------------------------------------- fingerprints
 
@@ -854,7 +853,13 @@ def test_database_upsert_is_idempotent(tmp_path: Path):
 
 
 def test_metrics_collector_and_comparison():
-    from blackbox.benchmarks.metrics.collector import MetricsCollector, TaskMetrics, ablation_table, compare, learning_curve
+    from blackbox.benchmarks.metrics.collector import (
+        MetricsCollector,
+        TaskMetrics,
+        ablation_table,
+        compare,
+        learning_curve,
+    )
 
     collector = MetricsCollector("demo_crm", "learned")
     collector.add(TaskMetrics(task_id="t1", success=True, actions=4, plan_source="workflow", used_workflow=True, state_matched=True, predictions_hit=3, steps_verified=4, steps_total=4))
